@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { setSession, clearSession } from '@/lib/session';
 import type { ActionState } from '@/types/task';
@@ -40,6 +41,7 @@ export async function loginAction(
   }
 
   if (shouldRedirect) {
+    revalidatePath('/', 'layout');
     redirect('/tasks');
   }
 
@@ -88,5 +90,6 @@ export async function registerAction(
 
 export async function logoutAction() {
   await clearSession();
-  redirect('/login');
+  revalidatePath('/', 'layout');
+  redirect('/');
 }
